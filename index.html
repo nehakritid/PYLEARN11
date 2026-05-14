@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PyLearn 11 — CBSE Python</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f4f0;
+  --card:#ffffff;
+  --card2:#fafaf8;
+  --border:#e8e5de;
+  --border2:#d4d0c8;
+  --text:#1a1a18;
+  --muted:#7a7668;
+  --dim:#b0ac9e;
+  --accent:#2563eb;
+  --accent-bg:#eff4ff;
+  --accent-border:#bfcffd;
+  --green:#16a34a;
+  --green-bg:#f0fdf4;
+  --red:#dc2626;
+  --red-bg:#fef2f2;
+  --amber:#d97706;
+  --amber-bg:#fffbeb;
+  --code-bg:#1e1e2e;
+  --code-text:#cdd6f4;
+  --r:10px;
+  --r2:16px;
+}
+html{font-size:15px;scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  line-height:1.6;
+  min-height:100vh;
+}
+
+/* ── LAYOUT ── */
+.app{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:256px;flex-shrink:0;
+  background:var(--card);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;bottom:0;left:0;
+  overflow-y:auto;z-index:10;
+}
+.sidebar-head{
+  padding:22px 20px 16px;
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'JetBrains Mono',monospace;
+  font-size:15px;font-weight:600;
+  color:var(--accent);letter-spacing:-0.5px;
+}
+.logo span{color:var(--text)}
+.logo-sub{font-size:11px;color:var(--dim);margin-top:3px;font-weight:400}
+
+.nav-section{
+  font-size:10px;font-weight:700;
+  color:var(--dim);letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:16px 20px 6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 20px;
+  font-size:13.5px;font-weight:500;color:var(--muted);
+  cursor:pointer;transition:all 0.15s;
+  border-left:2px solid transparent;
+  user-select:none;
+}
+.nav-item:hover{color:var(--text);background:#f7f6f2}
+.nav-item.active{
+  color:var(--accent);
+  border-left-color:var(--accent);
+  background:var(--accent-bg);
+  font-weight:600;
+}
+.nav-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--border2);flex-shrink:0;
+  transition:background 0.15s;
+}
+.nav-item.active .nav-dot{background:var(--accent)}
+
+/* ── MAIN ── */
+.main{
+  margin-left:256px;flex:1;
+  display:flex;flex-direction:column;
+}
+
+/* ── TOP BAR ── */
+.topbar{
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  padding:14px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:5;
+}
+.topbar-title{font-size:15px;font-weight:700;color:var(--text)}
+.topbar-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.mode-tabs{
+  display:flex;gap:4px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:4px;
+}
+.mode-tab{
+  padding:6px 16px;border-radius:7px;
+  font-size:13px;font-weight:600;
+  cursor:pointer;border:none;
+  background:transparent;color:var(--muted);
+  transition:all 0.15s;font-family:'Plus Jakarta Sans',sans-serif;
+}
+.mode-tab.active{
+  background:var(--card);
+  color:var(--accent);
+  box-shadow:0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* ── CONTENT AREA ── */
+.content{
+  padding:32px;
+  flex:1;
+  max-width:860px;
+}
+
+/* ── PANES ── */
+.pane{display:none}
+.pane.active{display:block}
+
+/* ══ NOTES PANE ══ */
+.notes-header{margin-bottom:24px}
+.notes-header h2{font-size:22px;font-weight:800;letter-spacing:-0.5px}
+.notes-header p{font-size:13.5px;color:var(--muted);margin-top:5px}
+
+.section-block{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  margin-bottom:16px;
+  overflow:hidden;
+}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;
+  cursor:pointer;
+  user-select:none;
+  transition:background 0.15s;
+}
+.section-head:hover{background:var(--card2)}
+.section-head-left{display:flex;align-items:center;gap:12px}
+.section-emoji{font-size:18px;width:32px;text-align:center}
+.section-name{font-size:14px;font-weight:700}
+.section-tag{
+  font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:50px;
+  text-transform:uppercase;letter-spacing:1px;
+}
+.tag-important{background:#fef3c7;color:#92400e}
+.tag-exam{background:#fee2e2;color:#991b1b}
+.tag-core{background:var(--accent-bg);color:var(--accent)}
+.chevron{
+  font-size:11px;color:var(--dim);
+  transition:transform 0.2s;
+}
+.section-block.open .chevron{transform:rotate(180deg)}
+.section-body{
+  display:none;
+  padding:0 20px 20px;
+  border-top:1px solid var(--border);
+}
+.section-block.open .section-body{display:block}
+
+/* concept card */
+.concept{
+  margin-top:16px;
+}
+.concept-title{
+  font-size:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--accent);margin-bottom:8px;
+}
+.concept-text{
+  font-size:14px;color:var(--muted);line-height:1.75;
+  margin-bottom:10px;
+}
+.concept-text strong{color:var(--text);font-weight:600}
+pre{
+  background:var(--code-bg);
+  border-radius:var(--r);
+  padding:14px 16px;
+  overflow-x:auto;
+  margin:10px 0;
+}
+code{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+  color:var(--code-text);
+  line-height:1.7;
+}
+.inline-code{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;
+  background:#f0f0eb;
+  color:#c0392b;
+  padding:1px 6px;
+  border-radius:4px;
+}
+.key-table{
+  width:100%;border-collapse:collapse;
+  font-size:13.5px;margin-top:10px;
+}
+.key-table th{
+  background:var(--bg);
+  padding:8px 12px;text-align:left;
+  font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;
+  color:var(--muted);
+  border-bottom:1px solid var(--border);
+}
+.key-table td{
+  padding:9px 12px;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+}
+.key-table tr:last-child td{border-bottom:none}
+.key-table td:first-child{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;color:var(--accent);font-weight:600;
+}
+.tip{
+  background:var(--amber-bg);
+  border:1px solid #fde68a;
+  border-radius:var(--r);
+  padding:10px 14px;
+  font-size:13px;color:#78350f;
+  margin-top:10px;
+}
+.tip strong{font-weight:700}
+.note-exam{
+  background:var(--red-bg);
+  border:1px solid #fecaca;
+  border-radius:var(--r);
+  padding:10px 14px;
+  font-size:13px;color:#7f1d1d;
+  margin-top:10px;
+}
+.note-exam strong{font-weight:700}
+
+/* ══ FLASHCARD PANE ══ */
+.flash-wrap{
+  display:flex;flex-direction:column;align-items:center;
+}
+.flash-meta{
+  display:flex;align-items:center;gap:16px;
+  width:100%;max-width:600px;
+  margin-bottom:20px;
+}
+.flash-prog{
+  flex:1;height:3px;background:var(--border);
+  border-radius:2px;overflow:hidden;
+}
+.flash-prog-fill{
+  height:100%;background:var(--accent);
+  border-radius:2px;transition:width 0.4s ease;
+}
+.flash-count{
+  font-size:12px;color:var(--muted);
+  font-family:'JetBrains Mono',monospace;
+  white-space:nowrap;
+}
+.flash-topic-filter{
+  display:flex;gap:6px;flex-wrap:wrap;
+  justify-content:center;margin-bottom:24px;
+  width:100%;max-width:600px;
+}
+.ftag{
+  padding:5px 13px;border-radius:50px;
+  font-size:12px;font-weight:600;
+  border:1px solid var(--border2);
+  background:var(--card);color:var(--muted);
+  cursor:pointer;transition:all 0.15s;
+}
+.ftag:hover{border-color:var(--accent);color:var(--accent)}
+.ftag.on{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+
+/* the flip card */
+.fc-scene{
+  perspective:1000px;
+  width:100%;max-width:600px;
+  height:300px;
+  margin-bottom:24px;
+  cursor:pointer;
+}
+.fc{
+  width:100%;height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform 0.55s cubic-bezier(.4,0,.2,1);
+}
+.fc.flipped{transform:rotateY(180deg)}
+.fc-side{
+  position:absolute;inset:0;
+  backface-visibility:hidden;
+  border-radius:var(--r2);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:32px 36px;
+  text-align:center;
+}
+.fc-front{
+  background:var(--card);
+  border:1px solid var(--border);
+}
+.fc-back{
+  background:var(--card);
+  border:2px solid var(--accent-border);
+  transform:rotateY(180deg);
+}
+.fc-chip{
+  font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--dim);margin-bottom:14px;
+}
+.fc-q{
+  font-size:18px;font-weight:700;
+  line-height:1.4;color:var(--text);
+  margin-bottom:10px;
+}
+.fc-hint{
+  font-size:11px;color:var(--dim);
+  text-transform:uppercase;letter-spacing:1px;
+  margin-top:16px;
+}
+.fc-a{
+  font-size:17px;font-weight:700;
+  color:var(--accent);margin-bottom:10px;
+  font-family:'JetBrains Mono',monospace;
+}
+.fc-exp{
+  font-size:13px;color:var(--muted);
+  line-height:1.6;
+}
+.fc-nav{
+  display:flex;gap:10px;
+  width:100%;max-width:600px;
+  justify-content:center;
+}
+.btn{
+  padding:10px 24px;border-radius:50px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:700;font-size:14px;
+  cursor:pointer;border:none;
+  transition:all 0.15s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#1d4ed8;transform:translateY(-1px)}
+.btn-outline{
+  background:var(--card);color:var(--muted);
+  border:1px solid var(--border2);
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:8px 18px;font-size:13px}
+.btn:disabled{opacity:0.35;cursor:not-allowed;transform:none!important}
+
+/* ══ QUIZ PANE ══ */
+.quiz-setup{text-align:center;padding:20px 0}
+.quiz-setup h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.quiz-setup p{font-size:14px;color:var(--muted);margin-bottom:24px}
+.q-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:10px;margin-bottom:28px;text-align:left;
+}
+.q-topic-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:12px 14px;
+  cursor:pointer;transition:all 0.15s;
+  display:flex;align-items:center;gap:10px;
+}
+.q-topic-card:hover{border-color:var(--accent-border)}
+.q-topic-card.sel{border-color:var(--accent);background:var(--accent-bg)}
+.q-topic-card input[type=checkbox]{
+  accent-color:var(--accent);width:15px;height:15px;flex-shrink:0;
+}
+.qtc-name{font-size:13.5px;font-weight:600}
+.qtc-count{font-size:11px;color:var(--dim);margin-top:1px}
+
+/* active quiz */
+.quiz-active{display:none}
+.qa-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.qa-prog-wrap{flex:1;margin:0 20px}
+.qa-prog-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.qa-prog-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 0.4s}
+.qa-label{font-size:12px;color:var(--muted);margin-bottom:4px}
+.qa-score{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;font-weight:600;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:50px;padding:5px 14px;
+  color:var(--green);
+}
+.qa-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  padding:28px 28px 24px;
+  margin-bottom:16px;
+  transition:border-color 0.2s;
+}
+.qa-card.correct-card{border-color:var(--green)}
+.qa-card.wrong-card{border-color:var(--red)}
+.qa-tag{
+  font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--accent);margin-bottom:12px;
+}
+.qa-q{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:20px}
+.qa-opts{display:flex;flex-direction:column;gap:8px}
+.qa-opt{
+  display:flex;align-items:center;gap:12px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:11px 16px;
+  cursor:pointer;transition:all 0.15s;
+  font-size:14px;font-weight:500;
+}
+.qa-opt:hover:not(.locked){border-color:var(--accent-border);background:var(--accent-bg)}
+.qa-opt.correct{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.qa-opt.wrong{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+.qa-opt.locked{cursor:default}
+.opt-letter{
+  width:26px;height:26px;flex-shrink:0;
+  border-radius:7px;background:var(--card);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;color:var(--muted);
+  transition:all 0.15s;
+  font-family:'JetBrains Mono',monospace;
+}
+.qa-opt.correct .opt-letter{background:var(--green);border-color:var(--green);color:#fff}
+.qa-opt.wrong .opt-letter{background:var(--red);border-color:var(--red);color:#fff}
+.qa-expl{
+  margin-top:14px;
+  background:var(--accent-bg);
+  border:1px solid var(--accent-border);
+  border-radius:var(--r);
+  padding:12px 14px;
+  font-size:13.5px;color:#1e3a8a;
+  line-height:1.65;
+  display:none;
+}
+.qa-expl.show{display:block}
+.qa-expl strong{font-weight:700}
+.qa-actions{display:flex;justify-content:flex-end;margin-top:4px}
+
+/* results */
+.quiz-results{display:none}
+.qr-ring{
+  width:120px;height:120px;margin:0 auto 20px;position:relative;
+}
+.qr-ring svg{transform:rotate(-90deg)}
+.rring-bg{fill:none;stroke:var(--border);stroke-width:9}
+.rring-fill{
+  fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;
+  stroke-dasharray:301;stroke-dashoffset:301;
+  transition:stroke-dashoffset 1s ease;
+}
+.rring-text{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.rring-pct{font-size:26px;font-weight:800;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.qr-grade{font-size:26px;font-weight:800;margin-bottom:6px;letter-spacing:-0.5px}
+.qr-sub{font-size:14px;color:var(--muted);margin-bottom:24px}
+.qr-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.qr-stat{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px 20px;text-align:center;min-width:90px;
+}
+.qr-val{font-size:22px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.qr-key{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.qr-stat.g .qr-val{color:var(--green)}
+.qr-stat.r .qr-val{color:var(--red)}
+.qr-stat.b .qr-val{color:var(--accent)}
+.qr-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .sidebar{width:100%;position:relative;height:auto}
+  .main{margin-left:0}
+  .content{padding:20px}
+  .topbar{padding:12px 20px}
+  .mode-tabs{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-head">
+    <div class="logo">Py<span>Learn</span><span style="color:var(--dim)">11</span></div>
+    <div class="logo-sub">CBSE Class 11 Python</div>
+  </div>
+
+  <div class="nav-section">Topics</div>
+  <div id="sideNav"></div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="topbarTitle">Introduction to Python</div>
+      <div class="topbar-sub" id="topbarSub">Select a topic from the sidebar</div>
+    </div>
+    <div class="mode-tabs">
+      <button class="mode-tab active" onclick="setMode('notes',this)">📖 Notes</button>
+      <button class="mode-tab" onclick="setMode('flash',this)">🃏 Flashcards</button>
+      <button class="mode-tab" onclick="setMode('quiz',this)">✏️ Quiz</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- NOTES -->
+    <div class="pane active" id="pane-notes">
+      <div class="notes-header">
+        <h2 id="notesTitle">Select a topic</h2>
+        <p id="notesSub">Choose any topic from the sidebar to start learning.</p>
+      </div>
+      <div id="notesBody"></div>
+    </div>
+
+    <!-- FLASHCARDS -->
+    <div class="pane" id="pane-flash">
+      <div class="flash-wrap">
+        <div class="flash-topic-filter" id="flashFilter"></div>
+        <div class="flash-meta">
+          <div class="flash-prog"><div class="flash-prog-fill" id="flashProgFill" style="width:0%"></div></div>
+          <div class="flash-count" id="flashCount">0 / 0</div>
+        </div>
+        <div class="fc-scene">
+          <div class="fc" id="fc" onclick="flipFC()">
+            <div class="fc-side fc-front">
+              <div class="fc-chip" id="fcChip">Topic</div>
+              <div class="fc-q" id="fcQ">Click a topic filter above to start</div>
+              <div class="fc-hint">tap card to reveal answer</div>
+            </div>
+            <div class="fc-side fc-back">
+              <div class="fc-chip" id="fcChip2">Answer</div>
+              <div class="fc-a" id="fcA"></div>
+              <div class="fc-exp" id="fcExp"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-nav">
+          <button class="btn btn-outline btn-sm" onclick="fcStep(-1)">← Prev</button>
+          <button class="btn btn-outline btn-sm" onclick="shuffleFC()">⇌ Shuffle</button>
+          <button class="btn btn-primary btn-sm" onclick="fcStep(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="pane" id="pane-quiz">
+      <!-- setup -->
+      <div id="quizSetup" class="quiz-setup">
+        <h3>Choose Topics to Test</h3>
+        <p>Pick one or more topics. You'll get 5 questions per topic.</p>
+        <div class="q-grid" id="qTopicGrid"></div>
+        <button class="btn btn-primary" onclick="startQuiz()">Start Quiz →</button>
+      </div>
+      <!-- active -->
+      <div class="quiz-active" id="quizActive">
+        <div class="qa-header">
+          <div>
+            <div class="qa-label" id="qaLabel">Question 1 of 10</div>
+            <div class="qa-prog-wrap">
+              <div class="qa-prog-track"><div class="qa-prog-fill" id="qaProgFill" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div class="qa-score" id="qaScore">0 ✓</div>
+        </div>
+        <div class="qa-card" id="qaCard">
+          <div class="qa-tag" id="qaTag"></div>
+          <div class="qa-q" id="qaQ"></div>
+          <div class="qa-opts" id="qaOpts"></div>
+          <div class="qa-expl" id="qaExpl"></div>
+        </div>
+        <div class="qa-actions">
+          <button class="btn btn-primary btn-sm" id="qaNextBtn" onclick="quizNext()" style="display:none">Next →</button>
+        </div>
+      </div>
+      <!-- results -->
+      <div class="quiz-results" id="quizResults" style="text-align:center">
+        <div class="qr-ring">
+          <svg width="120" height="120" viewBox="0 0 100 100">
+            <circle class="rring-bg" cx="50" cy="50" r="48"/>
+            <circle class="rring-fill" id="rringFill" cx="50" cy="50" r="48"/>
+          </svg>
+          <div class="rring-text"><span class="rring-pct" id="rringPct">0%</span></div>
+        </div>
+        <div class="qr-grade" id="qrGrade"></div>
+        <div class="qr-sub" id="qrSub"></div>
+        <div class="qr-stats">
+          <div class="qr-stat g"><div class="qr-val" id="qrC">0</div><div class="qr-key">Correct</div></div>
+          <div class="qr-stat r"><div class="qr-val" id="qrW">0</div><div class="qr-key">Wrong</div></div>
+          <div class="qr-stat b"><div class="qr-val" id="qrP">0%</div><div class="qr-key">Score</div></div>
+        </div>
+        <div class="qr-actions">
+          <button class="btn btn-primary" onclick="startQuiz()">Try Again →</button>
+          <button class="btn btn-outline" onclick="resetQuiz()">Change Topics</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+//  DATA — CBSE Class 11 Python
+// ══════════════════════════════════════════════════
+const TOPICS = [
+{
+  id:'intro', name:'Intro & Basics', emoji:'🐍', tag:'core',
+  notes:[
+    {title:'What is Python?', text:'Python is a <strong>high-level, interpreted, general-purpose</strong> programming language. It uses indentation instead of braces. Created by <strong>Guido van Rossum</strong> in 1991.'},
+    {title:'Features of Python', text:'<strong>Easy syntax</strong> · <strong>Interpreted</strong> (runs line by line) · <strong>Dynamically typed</strong> (no need to declare type) · <strong>Open source & free</strong> · <strong>Portable</strong> (runs on all OS)'},
+    {title:'Running Python', text:'Two modes: <strong>Interactive Mode</strong> — type and run one line at a time in IDLE shell. <strong>Script Mode</strong> — write a .py file and run it.', code:'# Interactive Mode\n>>> print("Hello")  # output appears immediately\n\n# Script Mode (save as hello.py, then run)\nprint("Hello, World!")'},
+    {title:'print() and input()', text:'<strong>print()</strong> displays output. <strong>input()</strong> reads a string from the user. Always returns a string — use int() or float() to convert.', code:'name = input("Enter name: ")   # always returns str\nage  = int(input("Enter age: "))  # convert to int\nprint("Hello", name, "you are", age)'},
+    {title:'Comments', text:'Use <strong>#</strong> for single-line comments. Python has no multi-line comment symbol — use multiple # lines or triple quotes (though triple quotes are technically strings).', code:'# This is a comment\nprint("Hello")  # inline comment'},
+  ],
+  flash:[
+    ['Who created Python?','Guido van Rossum (1991)','Python was released in 1991. It is named after the TV show "Monty Python\'s Flying Circus", not the snake.'],
+    ['What does "interpreted" mean?','Code runs line by line, not compiled first','No separate compilation step. The Python interpreter reads and executes each line directly.'],
+    ['What does input() always return?','A string (str)','Even if the user types a number, input() returns a string. Use int() or float() to convert.'],
+    ['What is the extension of a Python file?','.py','Python scripts are saved with the .py extension, e.g. program.py'],
+    ['Two modes of running Python?','Interactive Mode and Script Mode','Interactive: IDLE shell, line by line. Script: write .py file and run it.'],
+  ],
+  quiz:[
+    ['Python was created by:',['James Gosling','Guido van Rossum','Dennis Ritchie','Bjarne Stroustrup'],1,'Python was created by Guido van Rossum and first released in 1991.'],
+    ['Python is which type of language?',['Compiled','Low-level','Interpreted','Assembly'],2,'Python is interpreted — code runs line by line without a separate compilation step.'],
+    ['input() in Python always returns:',['int','float','str','depends on input'],2,'input() always returns a string. You must explicitly convert using int() or float().'],
+    ['Which symbol is used for comments in Python?',['//','/*','#','--'],2,'# is used for single-line comments in Python. There is no built-in multi-line comment syntax.'],
+    ['What is the file extension for Python programs?',['.py','.pt','.python','.pg'],0,'Python source files use the .py extension.'],
+  ]
+},
+{
+  id:'datatypes', name:'Data Types', emoji:'🔢', tag:'important',
+  notes:[
+    {title:'Built-in Data Types', text:'Python has these main types: <strong>int</strong> (integers), <strong>float</strong> (decimals), <strong>complex</strong> (a+bj), <strong>bool</strong> (True/False), <strong>str</strong> (text), <strong>list</strong>, <strong>tuple</strong>, <strong>dict</strong>, <strong>set</strong>, <strong>NoneType</strong>.'},
+    {title:'int and float', text:'<strong>int</strong>: whole numbers, no size limit in Python 3. <strong>float</strong>: decimal numbers, stored in 64-bit. Dividing two ints with / always gives a float. Use // for integer division.', code:'x = 10        # int\ny = 3.14      # float\nprint(10 / 3)   # 3.3333... (float)\nprint(10 // 3)  # 3 (int division)\nprint(10 % 3)   # 1 (remainder)'},
+    {title:'bool', text:'<strong>bool</strong> is a subclass of int. <strong>True = 1</strong>, <strong>False = 0</strong>. Any non-zero number, non-empty string/list is Truthy. Zero, empty string/list/None is Falsy.', code:'print(True + True)   # 2\nprint(bool(0))       # False\nprint(bool(""))      # False\nprint(bool("hi"))    # True'},
+    {title:'type() and isinstance()', text:'<strong>type(x)</strong> returns the data type of x. <strong>isinstance(x, T)</strong> returns True if x is of type T. Preferred in CBSE practicals.', code:'print(type(42))        # <class \'int\'>\nprint(type(3.14))      # <class \'float\'>\nprint(isinstance(42, int))  # True'},
+    {title:'Type Conversion', text:'<strong>Implicit</strong>: Python auto-converts (int + float → float). <strong>Explicit</strong>: You convert manually using int(), float(), str(), etc.', code:'# Explicit conversion\nx = int("42")     # str → int\ny = float(7)      # int → float\nz = str(100)      # int → str\na = int(True)     # bool → int  = 1'},
+  ],
+  flash:[
+    ['int + float gives which type?','float (implicit conversion)','Python automatically widens to float when mixing int and float.'],
+    ['What is True equal to as an integer?','1 (True == 1)','bool is a subclass of int. True=1, False=0. So True+True = 2.'],
+    ['/ vs // in Python?','/ always gives float; // gives integer quotient','10/3 = 3.333..., 10//3 = 3'],
+    ['How to check data type of variable x?','type(x) or isinstance(x, Type)','type(x) returns the class. isinstance(x,int) returns True/False.'],
+    ['What does bool("") return?','False','Empty string is falsy. bool("") = False, bool("anything") = True.'],
+  ],
+  quiz:[
+    ['What is the output of 10 // 3?',['3.33','3','4','1'],1,'// is floor division — gives integer quotient. 10//3 = 3.'],
+    ['bool is a subclass of which type?',['str','float','int','complex'],2,'True = 1 and False = 0. bool inherits from int.'],
+    ['What does type(3.14) return?',["<class 'float'>","<class 'int'>","<class 'double'>","<class 'decimal'>"],0,'3.14 is a floating-point literal, so type() returns <class \'float\'>.'],
+    ['10 / 4 gives:',['2','2.5','2.0','Error'],1,'/ always returns float in Python 3. 10/4 = 2.5.'],
+    ['Which of these is FALSY?',['1','"hello"','[]','True'],2,'Empty list [] is falsy. Also: 0, "", None, {}, () are all falsy.'],
+  ]
+},
+{
+  id:'strings', name:'Strings', emoji:'📝', tag:'exam',
+  notes:[
+    {title:'String Basics', text:'Strings are <strong>immutable sequences of characters</strong>. Defined with single, double, or triple quotes. Indexed from 0. Negative indexing: -1 is last character.', code:'s = "Python"\nprint(s[0])   # P\nprint(s[-1])  # n\nprint(s[1:4]) # yth  (slicing)\nprint(len(s)) # 6'},
+    {title:'String Slicing', text:'<strong>s[start:stop:step]</strong> — stop is excluded. Default start=0, stop=end, step=1. <strong>Reversing</strong>: s[::-1]', code:'s = "CBSE2024"\nprint(s[0:4])   # CBSE\nprint(s[4:])    # 2024\nprint(s[::-1])  # 4202ESBC  (reverse)\nprint(s[::2])   # CE04     (every 2nd)'},
+    {title:'Important String Methods', text:'Commonly tested in CBSE exams:',
+     table:[['Method','What it does'],['upper()','ALL CAPS'],['lower()','all lowercase'],['title()','Title Case'],['strip()','remove leading/trailing spaces'],['replace(old,new)','replace substring'],['split(sep)','split into list'],['find(sub)','index of first match (or -1)'],['count(sub)','count occurrences'],['isdigit()','True if all chars are digits'],['isalpha()','True if all chars are letters'],['startswith(s)','True if starts with s'],['join(list)','join list into string']]},
+    {title:'String Operations', text:'<strong>+</strong> concatenates, <strong>*</strong> repeats, <strong>in</strong> checks membership.', code:'print("Hello" + " " + "World")  # Hello World\nprint("Ha" * 3)                  # HaHaHa\nprint("Py" in "Python")          # True'},
+    {title:'f-strings (formatted strings)', text:'Prefix string with <strong>f</strong> and use {} to embed expressions. Cleaner than + concatenation. Used in Python 3.6+.', code:'name = "Arjun"\nmarks = 95\nprint(f"Hello {name}, you scored {marks}!")'},
+  ],
+  flash:[
+    ['What is the index of last character?','-1 (or len(s)-1)','Python supports negative indexing. s[-1] = last, s[-2] = second last, etc.'],
+    ['"Python"[::-1] gives?','"nohtyP"','s[::-1] reverses the string using step=-1.'],
+    ['Which method splits a string into a list?','split() — e.g. "a,b,c".split(",") → [\'a\',\'b\',\'c\']','split() with a separator splits on that character. Default splits on whitespace.'],
+    ['Strings are mutable or immutable?','Immutable — cannot change individual characters','s[0] = "X" gives TypeError. You must create a new string.'],
+    ['What does find() return if substring not found?','-1','find() returns the index of first occurrence, or -1 if not found. Safer than index() which raises error.'],
+  ],
+  quiz:[
+    ['"Python"[1:4] gives:',['Pyt','yth','ytho','ython'],1,'Slicing s[1:4] → indices 1,2,3 → y,t,h → "yth". Stop index 4 is excluded.'],
+    ['Which method removes leading/trailing spaces?',['clear()','strip()','trim()','remove()'],1,'strip() removes whitespace from both ends. lstrip() = left only, rstrip() = right only.'],
+    ['"ha"*3 gives:',['ha ha ha','hahaha','ha3','Error'],1,'* operator repeats strings. "ha"*3 = "hahaha".'],
+    ['"Hello World".split() gives:',["['Hello World']","['Hello','World']","('Hello','World')","Error"],1,'split() without arguments splits on whitespace → [\'Hello\', \'World\'].'],
+    ['Strings in Python are:',['Mutable','Immutable','Semi-mutable','Dynamic'],1,'Strings are immutable — once created, individual characters cannot be changed.'],
+  ]
+},
+{
+  id:'lists', name:'Lists', emoji:'📋', tag:'exam',
+  notes:[
+    {title:'List Basics', text:'Lists are <strong>ordered, mutable, allow duplicates</strong>. Defined with []. Can hold mixed types. Indexed from 0.', code:'fruits = ["apple","banana","cherry"]\nprint(fruits[0])    # apple\nprint(fruits[-1])   # cherry\nprint(len(fruits))  # 3'},
+    {title:'List Methods', text:'Most important for exams:',
+     table:[['Method','What it does'],['append(x)','add x to end'],['insert(i,x)','insert x at index i'],['remove(x)','remove first occurrence of x'],['pop(i)','remove & return item at index i (default: last)'],['sort()','sort in place (ascending)'],['sort(reverse=True)','sort descending'],['reverse()','reverse in place'],['index(x)','return index of first x'],['count(x)','count occurrences of x'],['extend(list2)','add all items of list2 to end'],['clear()','remove all items']]},
+    {title:'List Slicing & Operations', text:'Same slicing rules as strings. + concatenates, * repeats.', code:'nums = [10,20,30,40,50]\nprint(nums[1:4])    # [20, 30, 40]\nprint(nums[::-1])   # [50, 40, 30, 20, 10]\nprint(nums[0:5:2])  # [10, 30, 50]'},
+    {title:'List vs String', text:'<strong>Both</strong>: ordered, indexed, sliceable, iterable. <strong>Difference</strong>: Lists are mutable (can change items), strings are immutable.', code:'lst = [1,2,3]\nlst[0] = 99     # OK! Lists are mutable\nprint(lst)      # [99, 2, 3]'},
+    {title:'Nested Lists', text:'Lists can contain other lists. Access using double indexing.', code:'matrix = [[1,2],[3,4],[5,6]]\nprint(matrix[0])     # [1, 2]\nprint(matrix[1][0])  # 3'},
+  ],
+  flash:[
+    ['append() vs extend()?','append adds one item; extend adds all items of another list','[1,2].append([3,4]) → [1,2,[3,4]]. [1,2].extend([3,4]) → [1,2,3,4]'],
+    ['pop() with no argument does what?','Removes and returns the LAST element','list.pop() removes last. list.pop(0) removes first (index 0).'],
+    ['How to sort a list in descending order?','list.sort(reverse=True)','sort() sorts ascending by default. Pass reverse=True for descending.'],
+    ['remove() vs pop()?','remove(x) removes by VALUE; pop(i) removes by INDEX','remove("a") removes first "a". pop(2) removes item at index 2.'],
+    ['Are lists mutable?','Yes — you can change, add, remove items','lst[0]=99 works. This is the key difference from tuples and strings.'],
+  ],
+  quiz:[
+    ['Which method adds ONE item to end of list?',['extend()','insert()','append()','add()'],2,'append(x) adds a single item x to the end. extend() adds all items of another iterable.'],
+    ['lst = [3,1,4,1,5]. lst.count(1) = ?',['1','2','3','0'],1,'count(x) returns how many times x appears. 1 appears at index 1 and 3 → count is 2.'],
+    ['pop() with no argument removes:',['First element','Last element','Random element','Smallest element'],1,'pop() without argument removes and returns the last element (index -1).'],
+    ['lst=[1,2,3]; lst.insert(1,99). Result?',['[99,1,2,3]','[1,99,2,3]','[1,2,99,3]','[1,2,3,99]'],1,'insert(i,x) inserts x at index i. insert(1,99) puts 99 at index 1, shifting others.'],
+    ['[1,2]+[3,4] gives:',['[1,2,3,4]','[[1,2],[3,4]]','Error','[4,6]'],0,'+ operator concatenates lists. [1,2]+[3,4] = [1,2,3,4].'],
+  ]
+},
+{
+  id:'tuples', name:'Tuples', emoji:'🔒', tag:'core',
+  notes:[
+    {title:'Tuple Basics', text:'Tuples are <strong>ordered, immutable, allow duplicates</strong>. Defined with (). Once created, cannot be changed. Faster than lists.', code:'t = (10, 20, 30, 20)\nprint(t[0])      # 10\nprint(t[-1])     # 20\nprint(len(t))    # 4'},
+    {title:'Tuple Methods', text:'Tuples have only <strong>2 methods</strong> (because they\'re immutable):',
+     table:[['Method','What it does'],['count(x)','count occurrences of x'],['index(x)','return index of first x']]},
+    {title:'Tuple Packing & Unpacking', text:'<strong>Packing</strong>: putting values into a tuple. <strong>Unpacking</strong>: extracting values into variables. Number of variables must match tuple length.', code:'# Packing\ncoords = (10, 20)\n\n# Unpacking\nx, y = coords\nprint(x, y)   # 10 20\n\n# Swap using tuples\na, b = 5, 9\na, b = b, a   # classic Pythonic swap\nprint(a, b)   # 9 5'},
+    {title:'Single Element Tuple', text:'To create a tuple with ONE element, you MUST add a trailing comma. Without the comma, it\'s just a value in parentheses.', code:'t1 = (5,)    # tuple with one element\nt2 = (5)     # just the int 5\nprint(type(t1))  # <class \'tuple\'>\nprint(type(t2))  # <class \'int\'>'},
+    {title:'List vs Tuple', text:'',
+     table:[['Feature','List','Tuple'],['Brackets','[ ]','( )'],['Mutable','Yes','No'],['Methods','Many','count, index only'],['Speed','Slower','Faster'],['Use case','Data that changes','Fixed data, keys in dict']]},
+  ],
+  flash:[
+    ['Tuples are mutable or immutable?','Immutable — cannot be changed after creation','t[0]=99 gives TypeError. Use lists if you need to change data.'],
+    ['How to create a single-element tuple?','(value,) — trailing comma is MANDATORY','(5) is just int 5. (5,) is a tuple. The comma makes it a tuple.'],
+    ['How many methods do tuples have?','2 — count() and index()','Since tuples are immutable, no add/remove/sort methods exist.'],
+    ['What is tuple unpacking?','Assigning tuple elements to multiple variables at once','x,y = (10,20) → x=10, y=20. Number of variables must match.'],
+    ['Why are tuples faster than lists?','They are immutable, so Python optimizes memory for them','Fixed size means Python can allocate memory more efficiently.'],
+  ],
+  quiz:[
+    ['t = (1,2,3). t[1] = 99 gives:',['t becomes (1,99,3)','TypeError','(1,99,3)','None'],1,'Tuples are immutable. You cannot change elements after creation → TypeError.'],
+    ['How to create a tuple with ONE element?',['(5)','[5]','(5,)','{5}'],2,'(5) is just integer 5. The trailing comma (5,) is required to make it a tuple.'],
+    ['Tuples have how many built-in methods?',['0','2','5','Same as list'],1,'Only count() and index(). No append, insert, remove etc. because tuples are immutable.'],
+    ['a,b = 10,20. After a,b=b,a, a = ?',['10','20','Error','None'],1,'Tuple unpacking swap: a,b = b,a → a=20, b=10.'],
+    ['Which is faster — list or tuple?',['List','Tuple','Same speed','Depends on size'],1,'Tuples are faster because they are immutable and Python can optimize them better.'],
+  ]
+},
+{
+  id:'dicts', name:'Dictionaries', emoji:'📖', tag:'exam',
+  notes:[
+    {title:'Dictionary Basics', text:'Dictionaries are <strong>unordered (insertion-ordered in Python 3.7+), mutable, key-value pairs</strong>. Keys must be unique and immutable. Values can be anything.', code:'student = {"name":"Riya", "age":16, "marks":92}\nprint(student["name"])   # Riya\nprint(student["marks"])  # 92'},
+    {title:'Dictionary Methods', text:'',
+     table:[['Method','What it does'],['keys()','returns all keys'],['values()','returns all values'],['items()','returns all key-value pairs as tuples'],['get(key)','returns value, or None if key missing (no error)'],['update(dict2)','merge dict2 into dict'],['pop(key)','remove and return value of key'],['clear()','remove all items']]},
+    {title:'Adding & Updating', text:'Use assignment to add new keys or update existing ones.', code:'d = {"a":1, "b":2}\nd["c"] = 3       # add new key\nd["a"] = 99      # update existing\nprint(d)         # {\'a\':99, \'b\':2, \'c\':3}'},
+    {title:'Iterating a Dictionary', text:'Use for loops with keys(), values(), or items().', code:'info = {"name":"Arjun","city":"Delhi"}\nfor key in info.keys():\n    print(key, ":", info[key])\n\nfor k, v in info.items():  # preferred\n    print(k, ":", v)'},
+    {title:'get() vs [ ]', text:'<strong>dict[key]</strong> raises KeyError if key doesn\'t exist. <strong>dict.get(key)</strong> returns None (or a default) without error.', code:'d = {"x": 10}\nprint(d["y"])        # KeyError!\nprint(d.get("y"))    # None (no error)\nprint(d.get("y",0))  # 0 (custom default)'},
+  ],
+  flash:[
+    ['How to access a value safely (no KeyError)?','Use dict.get(key) instead of dict[key]','get() returns None if key not found. dict[key] raises KeyError.'],
+    ['What does items() return?','List of (key, value) tuples','for k,v in d.items(): is the standard way to iterate key-value pairs.'],
+    ['Are dictionary keys mutable or immutable?','Keys must be IMMUTABLE (int, str, tuple)','You cannot use a list as a key because lists are mutable.'],
+    ['How to delete a key from a dict?','pop(key) or del dict[key]','pop(key) returns the value. del dict[key] just removes it.'],
+    ['Can two keys have the same name?','No — keys must be UNIQUE','If you assign the same key twice, the second value overwrites the first.'],
+  ],
+  quiz:[
+    ['d={"a":1,"b":2}. d.get("c") returns:',['Error','0','None','False'],2,'get() returns None if the key does not exist — no KeyError raised.'],
+    ['Which method returns all keys of a dictionary?',['values()','items()','keys()','list()'],2,'keys() returns a view of all keys. Iterate with: for k in d.keys():'],
+    ['Dictionary keys must be:',['Mutable','Unique and immutable','Integers only','Strings only'],1,'Keys must be unique (no duplicates) and immutable (int, str, tuple — not list).'],
+    ['d={"x":10}. d["x"]=99. Now d["x"] = ?',['10','Error','99','None'],2,'Assigning to an existing key updates its value. d["x"]=99 → {"x":99}.'],
+    ['Which method merges two dictionaries?',['add()','merge()','update()','extend()'],2,'dict.update(other) adds all key-value pairs from other into dict.'],
+  ]
+},
+{
+  id:'sets', name:'Sets', emoji:'🔵', tag:'core',
+  notes:[
+    {title:'Set Basics', text:'Sets are <strong>unordered, no duplicates, mutable</strong>. Defined with {}. Cannot be indexed (no order). Great for removing duplicates.', code:'s = {1, 2, 3, 2, 1}\nprint(s)       # {1, 2, 3} — duplicates removed\nprint(type(s)) # <class \'set\'>'},
+    {title:'Creating a Set', text:'Use {} or set(). Empty set MUST use set() — {} creates an empty dict!', code:'s1 = {10, 20, 30}\ns2 = set([1,2,3])   # from list\nempty = set()       # empty set — {} is dict!'},
+    {title:'Set Operations', text:'',
+     table:[['Operation','Symbol / Method','Meaning'],['Union','| or union()','all elements from both'],['Intersection','& or intersection()','common elements'],['Difference','- or difference()','in A but not B'],['Symmetric Diff','^ or symmetric_difference()','in either but not both']]},
+    {title:'Set Methods', text:'', code:'s = {1,2,3}\ns.add(4)       # add one element\ns.discard(2)   # remove (no error if absent)\ns.remove(1)    # remove (KeyError if absent)\nprint(s)       # {3, 4}'},
+    {title:'frozenset', text:'<strong>frozenset</strong> is an immutable version of set. Can be used as a dictionary key. Created with frozenset(iterable).', code:'fs = frozenset([1,2,3])\n# fs.add(4)  → AttributeError (immutable)'},
+  ],
+  flash:[
+    ['How to create an EMPTY set?','set() — NOT {} which creates empty dict','empty = set(). Using {} creates an empty dictionary.'],
+    ['Do sets allow duplicate values?','No — duplicates are automatically removed','{1,2,2,3} = {1,2,3}. This is useful for removing duplicates from a list.'],
+    ['A | B in sets means?','Union — all elements from both A and B','| or union(). A & B = intersection. A - B = difference.'],
+    ['remove() vs discard() in sets?','remove() raises KeyError if missing; discard() does not','Use discard() when you\'re not sure if element exists.'],
+    ['What is frozenset?','Immutable version of set — cannot add/remove elements','Can be used as dictionary key. Created with frozenset([1,2,3]).'],
+  ],
+  quiz:[
+    ['s={1,2,3,2,1}. len(s) = ?',['5','3','2','Error'],1,'Sets remove duplicates automatically. {1,2,3,2,1} → {1,2,3} → len=3.'],
+    ['How to create an empty set?',['{}','set()','[]','()'],1,'{} creates an empty dict. Use set() for an empty set.'],
+    ['{1,2,3} & {2,3,4} gives:',['{}','{1,2,3,4}','{2,3}','{1,4}'],2,'& is intersection — elements common to both sets. {2,3} are common.'],
+    ['Which removes an element without error if absent?',['remove()','delete()','discard()','pop()'],2,'discard() silently does nothing if element not found. remove() raises KeyError.'],
+    ['Sets are:',['Ordered and indexed','Unordered with no duplicates','Mutable and ordered','Immutable'],1,'Sets are unordered (no indexing), mutable, and do not allow duplicates.'],
+  ]
+},
+{
+  id:'loops', name:'Loops & Conditions', emoji:'🔁', tag:'exam',
+  notes:[
+    {title:'if / elif / else', text:'Used for decision making. Python uses indentation (4 spaces) to define blocks. No braces needed.', code:'marks = 75\nif marks >= 90:\n    print("A+")\nelif marks >= 75:\n    print("B+")   # this runs\nelif marks >= 60:\n    print("B")\nelse:\n    print("Fail")'},
+    {title:'for loop', text:'Iterates over a sequence (string, list, range, etc.). Use <strong>range(start, stop, step)</strong>.', code:'# range examples\nfor i in range(5):        # 0,1,2,3,4\n    print(i)\n\nfor i in range(1,6):      # 1,2,3,4,5\n    print(i)\n\nfor i in range(0,10,2):   # 0,2,4,6,8\n    print(i)\n\n# iterate list\nfor fruit in ["apple","mango"]:\n    print(fruit)'},
+    {title:'while loop', text:'Runs while condition is True. Make sure condition eventually becomes False, else infinite loop!', code:'n = 1\nwhile n <= 5:\n    print(n)\n    n += 1      # increment — IMPORTANT'},
+    {title:'break, continue, pass', text:'<strong>break</strong>: exit loop immediately. <strong>continue</strong>: skip current iteration, go to next. <strong>pass</strong>: do nothing (placeholder).', code:'for i in range(10):\n    if i == 5:\n        break        # stops at 5\n    print(i)         # prints 0,1,2,3,4\n\nfor i in range(6):\n    if i == 3:\n        continue     # skip 3\n    print(i)         # 0,1,2,4,5'},
+    {title:'Nested Loops', text:'A loop inside another loop. Inner loop runs fully for each iteration of outer loop.', code:'for i in range(1,4):\n    for j in range(1,4):\n        print(i*j, end=" ")\n    print()   # newline\n# Output:\n# 1 2 3\n# 2 4 6\n# 3 6 9'},
+  ],
+  flash:[
+    ['range(2,10,3) produces?','2, 5, 8','range(start, stop, step): start=2, step=3. 2 → 5 → 8 → 11 (stop, excluded).'],
+    ['What does break do in a loop?','Exits the loop immediately','Execution jumps to the line after the loop. Used with if condition.'],
+    ['What does continue do?','Skips current iteration and goes to next','Rest of the loop body is skipped for that iteration only.'],
+    ['What is an infinite while loop?','while True: with no break — runs forever','Always ensure the condition becomes False or use break to exit.'],
+    ['What does pass do?','Does nothing — acts as a placeholder','Used when a block is syntactically required but you want it empty.'],
+  ],
+  quiz:[
+    ['range(1,10,3) gives:',['1,3,5,7,9','1,4,7','1,4,7,10','2,5,8'],1,'Start=1, step=3. 1 → 4 → 7 → 10 (10 excluded). So: 1,4,7.'],
+    ['Which skips ONE iteration of a loop?',['break','pass','continue','return'],2,'continue skips the rest of the current iteration and moves to the next one.'],
+    ['What is the output of: for i in range(3): print(i)',['1 2 3','0 1 2','0 1 2 3','1 2'],1,'range(3) = 0,1,2. Starts from 0, stops before 3.'],
+    ['while loop runs when condition is:',['False','True','0','None'],1,'while loop body executes as long as condition is True (or truthy).'],
+    ['Which exits a loop completely?',['continue','pass','stop','break'],3,'break exits the loop immediately. Execution continues after the loop.'],
+  ]
+},
+{
+  id:'functions', name:'Functions', emoji:'⚙️', tag:'exam',
+  notes:[
+    {title:'Defining & Calling Functions', text:'Use <strong>def</strong> keyword. Functions avoid repetition and make code reusable. Call using function name with ().', code:'def greet(name):\n    print(f"Hello, {name}!")\n\ngreet("Ananya")   # Hello, Ananya!\ngreet("Rohan")    # Hello, Rohan!'},
+    {title:'return statement', text:'<strong>return</strong> sends a value back to the caller. A function without return gives None. Can return multiple values as a tuple.', code:'def add(a, b):\n    return a + b\n\nresult = add(3, 4)\nprint(result)   # 7\n\ndef stats(lst):\n    return min(lst), max(lst), sum(lst)\n\nlo, hi, total = stats([2,5,1,8])'},
+    {title:'Default & Keyword Arguments', text:'<strong>Default argument</strong>: has a default value if not passed. <strong>Keyword argument</strong>: pass by name, order doesn\'t matter.', code:'def power(base, exp=2):   # exp has default 2\n    return base ** exp\n\nprint(power(3))      # 9  (exp=2 used)\nprint(power(3, 3))   # 27\n\n# Keyword arguments\nprint(power(exp=3, base=2))  # 8'},
+    {title:'Scope — Local & Global', text:'<strong>Local</strong> variable: defined inside function, only accessible there. <strong>Global</strong> variable: defined outside, accessible everywhere. Use <strong>global</strong> keyword to modify a global variable inside a function.', code:'x = 10  # global\n\ndef change():\n    global x   # declare intent to modify global\n    x = 99\n\nchange()\nprint(x)   # 99'},
+    {title:'Recursion', text:'A function that calls itself. Must have a <strong>base case</strong> (stopping condition) to avoid infinite recursion. Classic example: factorial.', code:'def factorial(n):\n    if n == 0 or n == 1:   # base case\n        return 1\n    return n * factorial(n-1)  # recursive call\n\nprint(factorial(5))  # 120'},
+  ],
+  flash:[
+    ['What keyword is used to define a function?','def','Syntax: def function_name(parameters): — followed by indented body.'],
+    ['What does a function return if no return statement?','None','Every Python function returns something. Without return, it returns None.'],
+    ['What is a default argument?','An argument with a preset value used when caller doesn\'t pass it','def f(x, y=10): — if y not passed, y=10 is used.'],
+    ['Local vs Global variable?','Local: inside function only. Global: outside, everywhere accessible.','Use global keyword inside function to modify a global variable.'],
+    ['What must every recursive function have?','A base case — the stopping condition','Without base case, recursion never stops → RecursionError.'],
+  ],
+  quiz:[
+    ['def greet(name="World"): — name is:',['Required argument','Default argument','Keyword-only argument','Return value'],1,'name="World" is a default argument. If not passed, "World" is used.'],
+    ['A function with no return statement returns:',['0','""','None','Error'],2,'Python implicitly returns None from functions with no return statement.'],
+    ['Which keyword accesses a global variable inside a function?',['local','extern','global','nonlocal'],2,'Use global x inside the function to read/modify the global variable x.'],
+    ['def add(a,b): return a+b. add(3,4) = ?',['34','7','Error','12'],1,'a=3, b=4. return 3+4 = 7.'],
+    ['Recursion requires a ___ to stop:',['Loop','Global variable','Base case','Return type'],2,'Base case is the condition where recursion stops. Without it, infinite recursion occurs.'],
+  ]
+},
+{
+  id:'modules', name:'Modules & Libraries', emoji:'📦', tag:'core',
+  notes:[
+    {title:'What is a Module?', text:'A <strong>module</strong> is a .py file containing Python definitions and statements. Import it using <strong>import</strong> keyword to reuse code.', code:'import math\nprint(math.sqrt(16))   # 4.0\nprint(math.pi)          # 3.14159...'},
+    {title:'import styles', text:'Three ways to import:',
+     code:'import math                    # full module\nprint(math.ceil(4.2))         # 5\n\nfrom math import sqrt, pi     # specific names\nprint(sqrt(25))               # 5.0\n\nfrom math import *            # everything (avoid in large programs)\nprint(floor(4.8))             # 4\n\nimport math as m               # alias\nprint(m.factorial(5))         # 120'},
+    {title:'math module (important)', text:'',
+     table:[['Function','Returns'],['sqrt(x)','Square root'],['ceil(x)','Round up to nearest int'],['floor(x)','Round down to nearest int'],['pow(x,y)','x to power y'],['fabs(x)','Absolute value (float)'],['factorial(x)','x!'],['pi','Value of π (3.14159...)'],['e','Euler\'s number (2.71828...'],]},
+    {title:'random module', text:'', code:'import random\nprint(random.random())         # float: 0.0 to 1.0\nprint(random.randint(1,10))   # int: 1 to 10 (inclusive)\nprint(random.choice([1,2,3])) # random item from list\n\nlst = [1,2,3,4,5]\nrandom.shuffle(lst)           # shuffle in place'},
+    {title:'Creating your own module', text:'Save a .py file (e.g. mymodule.py) and import it. Any Python file can be a module.', code:'# mymodule.py\ndef greet(name):\n    return f"Hello {name}"\n\n# main.py\nimport mymodule\nprint(mymodule.greet("CBSE"))'},
+  ],
+  flash:[
+    ['How to import only sqrt from math?','from math import sqrt','Then use sqrt(25) directly instead of math.sqrt(25).'],
+    ['math.ceil(4.2) returns?','5 — rounds UP to nearest integer','ceil = ceiling. Always rounds up. floor() always rounds down.'],
+    ['random.randint(1,6) returns?','A random integer from 1 to 6 INCLUSIVE','Both endpoints included. This simulates a dice roll.'],
+    ['What is import math as m?','Creates alias m for math module','Use m.sqrt() instead of math.sqrt(). Saves typing.'],
+    ['What does random.shuffle() do?','Shuffles a list IN PLACE — modifies the original list','Returns None. The list itself is shuffled.'],
+  ],
+  quiz:[
+    ['math.floor(4.9) returns:',['5','4','4.9','Error'],1,'floor() rounds DOWN to nearest integer. 4.9 → 4.'],
+    ['random.randint(1,6) can return 6?',['No','Yes','Only if 6 is even','Never'],1,'randint is INCLUSIVE on both ends. It can return 1,2,3,4,5 or 6.'],
+    ['from math import * means:',['Import math with alias *','Import only math.sqrt','Import everything from math','Invalid syntax'],2,'Imports all public names from math into current namespace. Avoid in large programs.'],
+    ['math.factorial(4) = ?',['8','24','16','12'],1,'4! = 4×3×2×1 = 24.'],
+    ['To use sqrt(25) directly (without math.):',['import math','import math as sqrt','from math import sqrt','import sqrt from math'],2,'from math import sqrt allows using sqrt() directly.'],
+  ]
+},
+];
+
+// ══════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════
+let activeTopic = TOPICS[0];
+let activeMode  = 'notes';
+
+// flashcard state
+let fcPool=[], fcIdx=0, fcFilters=new Set();
+
+// quiz state
+let quizPool=[], qIdx=0, qCorrect=0, qAnswered=false, selectedTopicIds=new Set();
+
+// ══════════════════════════════════════════════════
+//  BUILD SIDEBAR
+// ══════════════════════════════════════════════════
+function buildSidebar(){
+  const nav = document.getElementById('sideNav');
+  nav.innerHTML = TOPICS.map(t=>`
+    <div class="nav-item${t.id===activeTopic.id?' active':''}" id="nav-${t.id}" onclick="selectTopic('${t.id}')">
+      <span class="nav-dot"></span>
+      ${t.emoji} ${t.name}
+    </div>`).join('');
+}
+
+function selectTopic(id){
+  activeTopic = TOPICS.find(t=>t.id===id);
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('nav-'+id).classList.add('active');
+  document.getElementById('topbarTitle').textContent = activeTopic.name;
+  document.getElementById('topbarSub').textContent = `${activeTopic.notes.length} concepts · ${activeTopic.flash.length} flashcards · ${activeTopic.quiz.length} quiz questions`;
+  if(activeMode==='notes') renderNotes();
+  else if(activeMode==='flash') initFlash();
+  else if(activeMode==='quiz') resetQuiz();
+}
+
+// ══════════════════════════════════════════════════
+//  MODE
+// ══════════════════════════════════════════════════
+function setMode(m, btn){
+  activeMode=m;
+  document.querySelectorAll('.mode-tab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pane-'+m).classList.add('active');
+  if(m==='notes') renderNotes();
+  else if(m==='flash') initFlash();
+  else if(m==='quiz') buildQuizSetup();
+}
+
+// ══════════════════════════════════════════════════
+//  NOTES
+// ══════════════════════════════════════════════════
+function renderNotes(){
+  document.getElementById('notesTitle').textContent = activeTopic.emoji+' '+activeTopic.name;
+  document.getElementById('notesSub').textContent = `${activeTopic.notes.length} concepts to review`;
+  const body = document.getElementById('notesBody');
+  body.innerHTML = activeTopic.notes.map((n,i)=>{
+    let inner = `<div class="concept">`;
+    if(n.title) inner+=`<div class="concept-title">${n.title}</div>`;
+    if(n.text)  inner+=`<div class="concept-text">${n.text}</div>`;
+    if(n.code)  inner+=`<pre><code>${escHtml(n.code)}</code></pre>`;
+    if(n.table){
+      inner+=`<table class="key-table"><thead><tr>${n.table[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+      inner+=n.table.slice(1).map(r=>`<tr>${r.map((c,ci)=>`<td>${c}</td>`).join('')}</tr>`).join('');
+      inner+=`</tbody></table>`;
+    }
+    if(n.tip)  inner+=`<div class="tip"><strong>💡 Tip:</strong> ${n.tip}</div>`;
+    if(n.exam) inner+=`<div class="note-exam"><strong>📌 Exam Note:</strong> ${n.exam}</div>`;
+    inner+=`</div>`;
+
+    const tagMap={exam:'tag-exam',important:'tag-important',core:'tag-core'};
+    return `<div class="section-block${i===0?' open':''}">
+      <div class="section-head" onclick="toggleSection(this)">
+        <div class="section-head-left">
+          <span class="section-emoji">${['📌','💡','🔍','⚡','🎯'][i%5]}</span>
+          <span class="section-name">${n.title||'Concept '+(i+1)}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="section-tag ${tagMap[activeTopic.tag]||'tag-core'}">${activeTopic.tag}</span>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">${inner}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleSection(head){
+  const block=head.closest('.section-block');
+  block.classList.toggle('open');
+}
+
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+// ══════════════════════════════════════════════════
+//  FLASHCARDS
+// ══════════════════════════════════════════════════
+function initFlash(){
+  // build filter tags
+  const wrap=document.getElementById('flashFilter');
+  wrap.innerHTML = TOPICS.map(t=>`
+    <button class="ftag${fcFilters.has(t.id)?' on':''}" onclick="toggleFTag('${t.id}')">${t.emoji} ${t.name}</button>
+  `).join('');
+  buildFCPool();
+  renderFC();
+}
+
+function toggleFTag(id){
+  if(fcFilters.has(id)) fcFilters.delete(id); else fcFilters.add(id);
+  fcIdx=0;
+  document.querySelectorAll('.ftag').forEach((b,i)=>{
+    b.classList.toggle('on', fcFilters.has(TOPICS[i].id));
+  });
+  buildFCPool();
+  renderFC();
+}
+
+function buildFCPool(){
+  const src = fcFilters.size ? TOPICS.filter(t=>fcFilters.has(t.id)) : TOPICS;
+  fcPool = src.flatMap(t=>t.flash.map(f=>({topic:t.name, emoji:t.emoji, q:f[0], a:f[1], exp:f[2]})));
+}
+
+function renderFC(){
+  if(!fcPool.length){
+    document.getElementById('fcQ').textContent='Select a topic above to start.';
+    document.getElementById('fcA').textContent='';
+    document.getElementById('fcExp').textContent='';
+    return;
+  }
+  const card=fcPool[fcIdx];
+  document.getElementById('fcChip').textContent=card.emoji+' '+card.topic;
+  document.getElementById('fcChip2').textContent='Answer';
+  document.getElementById('fcQ').textContent=card.q;
+  document.getElementById('fcA').textContent=card.a;
+  document.getElementById('fcExp').textContent=card.exp;
+  document.getElementById('fcCount').textContent=`${fcIdx+1} / ${fcPool.length}`;
+  document.getElementById('flashProgFill').style.width=`${((fcIdx+1)/fcPool.length)*100}%`;
+  document.getElementById('fc').classList.remove('flipped');
+}
+
+function flipFC(){document.getElementById('fc').classList.toggle('flipped')}
+
+function fcStep(d){
+  if(!fcPool.length) return;
+  document.getElementById('fc').classList.remove('flipped');
+  setTimeout(()=>{fcIdx=(fcIdx+d+fcPool.length)%fcPool.length; renderFC();},200);
+}
+
+function shuffleFC(){
+  fcPool.sort(()=>Math.random()-0.5);
+  fcIdx=0; renderFC();
+}
+
+// ══════════════════════════════════════════════════
+//  QUIZ
+// ══════════════════════════════════════════════════
+function buildQuizSetup(){
+  document.getElementById('quizSetup').style.display='block';
+  document.getElementById('quizActive').style.display='none';
+  document.getElementById('quizResults').style.display='none';
+  const grid=document.getElementById('qTopicGrid');
+  grid.innerHTML=TOPICS.map(t=>`
+    <label class="q-topic-card${selectedTopicIds.has(t.id)?' sel':''}">
+      <input type="checkbox" onchange="toggleQTopic('${t.id}',this)"${selectedTopicIds.has(t.id)?' checked':''}>
+      <div>
+        <div class="qtc-name">${t.emoji} ${t.name}</div>
+        <div class="qtc-count">${t.quiz.length} questions</div>
+      </div>
+    </label>`).join('');
+}
+
+function toggleQTopic(id,cb){
+  const card=cb.closest('.q-topic-card');
+  if(cb.checked){selectedTopicIds.add(id);card.classList.add('sel')}
+  else{selectedTopicIds.delete(id);card.classList.remove('sel')}
+}
+
+function startQuiz(){
+  const src = selectedTopicIds.size ? TOPICS.filter(t=>selectedTopicIds.has(t.id)) : TOPICS;
+  quizPool = src.flatMap(t=>t.quiz.map(q=>({topic:t.name,emoji:t.emoji,q}))).sort(()=>Math.random()-0.5).slice(0,Math.min(15,src.flatMap(t=>t.quiz).length));
+  qIdx=0; qCorrect=0; qAnswered=false;
+  document.getElementById('quizSetup').style.display='none';
+  document.getElementById('quizActive').style.display='block';
+  document.getElementById('quizResults').style.display='none';
+  renderQA();
+}
+
+function resetQuiz(){
+  document.getElementById('quizSetup').style.display='block';
+  document.getElementById('quizActive').style.display='none';
+  document.getElementById('quizResults').style.display='none';
+  buildQuizSetup();
+}
+
+function renderQA(){
+  const {topic,emoji,q}=quizPool[qIdx];
+  const [text,opts,ans,expl]=q;
+  const total=quizPool.length;
+  qAnswered=false;
+
+  document.getElementById('qaLabel').textContent=`Question ${qIdx+1} of ${total}`;
+  document.getElementById('qaProgFill').style.width=`${(qIdx/total)*100}%`;
+  document.getElementById('qaScore').textContent=`${qCorrect} ✓`;
+  document.getElementById('qaTag').textContent=emoji+' '+topic;
+  document.getElementById('qaQ').textContent=text;
+  document.getElementById('qaCard').className='qa-card';
+  document.getElementById('qaExpl').className='qa-expl';
+  document.getElementById('qaExpl').innerHTML='';
+  document.getElementById('qaNextBtn').style.display='none';
+
+  const letters=['A','B','C','D'];
+  document.getElementById('qaOpts').innerHTML=opts.map((o,i)=>`
+    <div class="qa-opt" id="qopt${i}" onclick="selectQA(${i},${ans},'${expl.replace(/'/g,"\\'").replace(/"/g,"&quot;")}')">
+      <span class="opt-letter">${letters[i]}</span>
+      <span>${o}</span>
+    </div>`).join('');
+}
+
+function selectQA(chosen,ans,expl){
+  if(qAnswered) return;
+  qAnswered=true;
+  document.querySelectorAll('.qa-opt').forEach(o=>o.classList.add('locked'));
+  document.getElementById('qopt'+ans).classList.add('correct');
+  if(chosen!==ans) document.getElementById('qopt'+chosen).classList.add('wrong');
+  else qCorrect++;
+
+  const expEl=document.getElementById('qaExpl');
+  expEl.innerHTML='<strong>💡 Explanation:</strong> '+expl;
+  expEl.classList.add('show');
+
+  const card=document.getElementById('qaCard');
+  card.className='qa-card '+(chosen===ans?'correct-card':'wrong-card');
+  document.getElementById('qaNextBtn').style.display='flex';
+  document.getElementById('qaNextBtn').textContent = qIdx===quizPool.length-1 ? 'See Results →' : 'Next →';
+}
+
+function quizNext(){
+  qIdx++;
+  if(qIdx>=quizPool.length){showQResults();return;}
+  renderQA();
+}
+
+function showQResults(){
+  document.getElementById('quizActive').style.display='none';
+  document.getElementById('quizResults').style.display='block';
+  const total=quizPool.length;
+  const pct=Math.round(qCorrect/total*100);
+  document.getElementById('rringPct').textContent=pct+'%';
+  document.getElementById('qrC').textContent=qCorrect;
+  document.getElementById('qrW').textContent=total-qCorrect;
+  document.getElementById('qrP').textContent=pct+'%';
+  document.getElementById('qrSub').textContent=`${qCorrect} out of ${total} correct`;
+
+  let grade,color;
+  if(pct>=90){grade='Outstanding! 🏆';color='var(--green)'}
+  else if(pct>=70){grade='Great Work! 💪';color='var(--accent)'}
+  else if(pct>=50){grade='Keep Revising 📚';color='var(--amber)'}
+  else{grade='Review & Retry 🔄';color='var(--red)'}
+  document.getElementById('qrGrade').textContent=grade;
+  document.getElementById('qrGrade').style.color=color;
+
+  setTimeout(()=>{
+    const c=301;
+    document.getElementById('rringFill').style.strokeDashoffset=c-(c*pct/100);
+    document.getElementById('rringFill').style.stroke=color;
+  },300);
+}
+
+// ══════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════
+buildSidebar();
+selectTopic('intro');
+buildFCPool();
+buildQuizSetup();
+</script>
+</body>
+</html>
